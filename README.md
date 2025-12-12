@@ -8,6 +8,11 @@
 
 Instructions and examples on how to use this ROS package can be found on the [Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub/blob/master/tutorials/ros_unity_integration/README.md) repository.
 
+## Usage with Docker
+```bash
+./run.sh
+```
+
 ## Community and Feedback
 
 The Unity Robotics projects are open-source and we encourage and welcome contributions.

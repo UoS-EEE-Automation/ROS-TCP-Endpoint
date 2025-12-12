@@ -321,6 +321,12 @@ class SysCommands:
         try:
             names = name.split("/")
             module_name = names[0]
+            # ##########################################
+            # Changes as per commit:
+            # https://github.com/UoS-EEE-Automation/raico_ros_tcp_endpoint/commit/c0901218b2999681b99e669539971812714e037b
+            if(module_name=="Assets"):
+                module_name="pulser"
+            # ##########################################
             class_name = names[1]
             importlib.import_module(module_name + "." + extension)
             module = sys.modules[module_name]

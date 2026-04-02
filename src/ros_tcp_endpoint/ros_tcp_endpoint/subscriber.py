@@ -43,7 +43,16 @@ class RosSubscriber(RosReceiver):
         self.tcp_server = tcp_server
         self.queue_size = queue_size
 
+        qos_profile_realsense = QoSProfile(
+                reliability=QoSReliabilityPolicy.BEST_EFFORT,
+                history=QoSHistoryPolicy.KEEP_LAST,
+                depth=queue_size,
+                durability=QoSDurabilityPolicy.VOLATILE)
+
         qos_profile = QoSProfile(depth=queue_size)
+
+        if topic == "/d435/camera/color/voxel_grid":
+          qos_profile = qos_profile_realsense
 
         # Start Subscriber listener function
         self.subscription = self.create_subscription(
